@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniPulse - Faculty of Computers & Information - Year 1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f0f0f;color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#0f0f0f;position:sticky;top:0;z-index:10;gap:10px}
+.logo{font-size:24px;font-weight:bold;color:#f00;cursor:pointer}
+.logo span{color:#fff}
+.search{display:flex;width:45%}
+.search input{flex:1;padding:11px 15px;border-radius:20px 0 0 20px;border:1px solid #333;background:#121212;color:#fff;outline:none}
+.search button{padding:11px 20px;border-radius:0 20px 20px 0;background:#222;color:#fff;border:1px solid #333;cursor:pointer}
+.user{background:#272727;padding:8px 14px;border-radius:20px;font-size:14px}
+.main{display:flex}
+.sidebar{width:230px;padding:15px;position:sticky;top:60px;height:calc(100vh - 60px)}
+.sidebar div{padding:12px;border-radius:10px;cursor:pointer;margin-bottom:4px}
+.sidebar div:hover{background:#272727}
+.sidebar .active{background:#272727;font-weight:bold}
+.content{flex:1;padding:20px}
+.collegeHead{background:linear-gradient(90deg,#0a2a5e,#1a0a3a);padding:20px;border-radius:14px;margin-bottom:15px}
+.energyHead{background:linear-gradient(90deg,#1a5e1a,#0f0f0f);border:1px solid #00ff88;padding:14px;border-radius:14px;margin-bottom:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.teamHead{background:#1f1f1f;border:1px solid #f00;padding:16px;border-radius:14px;margin-bottom:15px;text-align:center}
+.teamHead h3{color:#f00;margin-bottom:8px}
+.teamNames{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:10px}
+.teamNames span{background:#333;padding:8px 14px;border-radius:20px;font-size:14px}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.days button{padding:10px 18px;border-radius:20px;border:none;background:#272727;color:#fff;cursor:pointer;font-size:15px}
+.days button.active{background:#fff;color:#000;font-weight:bold}
+.types{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.types button{padding:8px 16px;border-radius:20px;border:none;background:#333;color:#fff;cursor:pointer}
+.cards{display:flex;gap:20px;flex-wrap:wrap}
+.card{width:320px;background:#1f1f1f;border-radius:14px;overflow:hidden;cursor:pointer;border:2px solid transparent}
+.card.full{border-color:#f00}
+.card.free{border-color:#00ff88}
+.card img{width:100%;height:160px;object-fit:cover}
+.card-info{padding:14px}
+.card-info h3{font-size:16px;margin-bottom:6px;line-height:1.4}
+.card-info p{color:#aaa;font-size:13px;line-height:1.5}
+.tag{display:inline-block;background:#333;padding:3px 10px;border-radius:20px;font-size:12px;margin-bottom:6px}
+.badge{font-size:11px;padding:4px 8px;border-radius:6px;color:#fff}
+.bar{background:#333;height:10px;border-radius:10px;margin-top:10px;overflow:hidden}
+.barFill{height:10px}
+.lamp{display:flex;align-items:center;gap:8px;margin-top:10px;background:#000;padding:8px;border-radius:10px;font-size:13px}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block}
+.dot.on{background:#00ff88;box-shadow:0 0 12px #00ff88;animation:blink 1s infinite}
+.dot.off{background:#f00;box-shadow:0 0 8px #f00}
+@keyframes blink{50%{opacity:.3}}
+.cardBtns{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;font-weight:bold}
+.btnOpen{background:#f00;color:#fff}
+.btnFav{background:#333;color:#fff}
+.libBanner{background:linear-gradient(90deg,#1a3a2a,#0f0f0f);border:1px solid #00ff88;padding:16px;border-radius:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.footer{background:#1f1f1f;padding:20px;border-radius:14px;margin-top:25px;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);justify-content:center;align-items:center;z-index:100}
+.modalBox{background:#1f1f1f;width:90%;max-width:520px;border-radius:16px;overflow:hidden}
+.modalBox img{width:100%;height:220px;object-fit:cover}
+.modalBody{padding:20px}
+.modalBody p{color:#ccc;line-height:1.6;margin:6px 0}
+.closeBtn{background:#333;color:#fff;border:none;padding:10px;border-radius:10px;cursor:pointer;margin-top:12px;width:100%}
+.reserveBtn{background:#f00;color:#fff;border:none;padding:12px;border-radius:10px;cursor:pointer;margin-top:10px;width:100%;font-weight:bold;font-size:16px}
+@media(max-width:700px){.sidebar{display:none}.search{width:100%}.card{width:100%}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo" onclick="showAll()">▶ Uni<span>Pulse</span></div>
+  <div class="search"><input id="searchInput" type="text" placeholder="Search Math - Physics - English - Programming..." oninput="doSearch()"><button onclick="doSearch()">🔍</button></div>
+  <div class="user">👤 UniPulse Team</div>
+</div>
+
+<div class="main">
+  <div class="sidebar">
+    <div class="active" onclick="showAll()">🏠 Home</div>
+    <div onclick="filterDay('Sunday')">📅 Sunday</div>
+    <div onclick="filterDay('Monday')">📅 Monday</div>
+    <div onclick="filterDay('Tuesday')">📅 Tuesday</div>
+    <div onclick="filterDay('Wednesday')">📅 Wednesday</div>
+    <div onclick="filterDay('Thursday')">📅 Thursday</div>
+    <div onclick="filterType('Library')">📚 Library</div>
+    <div onclick="filterType('Team')">👩‍💻 Our Team</div>
+  </div>
+
+  <div class="content">
+    <div class="collegeHead">
+      <h2>💻 Faculty of Computers & Information - Year 1</h2>
+      <p style="color:#ccc;margin-top:6px">Math 0 - Math 1 - Physics - Electronics - Introduction to Computer - Introduction to Programming - Human Rights - Entrepreneurship - English</p>
+      <p style="color:#aaa;margin-top:4px">A = Lecture • B = Section • C = Lab • Ground - 1st - 2nd - 3rd Floor</p>
+    </div>
+
+    <div class="teamHead">
+      <h3>👩‍💻 Made By</h3>
+      <p>UniPulse Project - Smart Classroom & Energy Saving System</p>
+      <div class="teamNames">
+        <span>👩‍💻 Eng. Sahar</span>
+        <span>👩‍💻 Eng. Kanzy</span>
+        <span>👨‍💻 Eng. Mohamed Abubakr</span>
+        <span>👨‍💻 Eng. Mohamed</span>
+      </div>
+    </div>
+
+    <div class="energyHead">
+      <div><h3>⚡ Energy Saving</h3><p style="color:#ccc;margin-top:4px">Empty Room = Light OFF Automatically • Someone Entered = Light ON Automatically</p></div>
+      <div><span style="background:#00ff88;color:#000;padding:6px 12px;border-radius:20px;font-weight:bold">Saved 40% Energy Today</span></div>
+    </div>
+
+    <h2 id="pageTitle">Sunday Schedule - Year 1</h2>
+
+    <div class="libBanner">
+      <div><h3>📚 Computers Library - 3rd Floor</h3><p style="color:#4dff88;margin-top:4px">FREE 🟢 - 20 / 100 Students - Light ON</p></div>
+      <div class="lamp"><span class="dot on"></span><span>Light ON 🟢 - FREE</span></div>
+      <button class="btn btnOpen" style="max-width:150px" onclick="openRoom('LIB')">Open Library</button>
+    </div>
+
+    <div class="days">
+      <button class="active" onclick="filterDay('Sunday',this)">Sunday</button>
+      <button onclick="filterDay('Monday',this)">Monday</button>
+      <button onclick="filterDay('Tuesday',this)">Tuesday</button>
+      <button onclick="filterDay('Wednesday',this)">Wednesday</button>
+      <button onclick="filterDay('Thursday',this)">Thursday</button>
+    </div>
+
+    <div class="types">
+      <button onclick="showAll()">All</button>
+      <button onclick="filterType('Lecture')">Lectures A</button>
+      <button onclick="filterType('Section')">Sections B</button>
+      <button onclick="filterType('Lab')">Labs C</button>
+      <button onclick="filterType('Library')">Library 📚</button>
+    </div>
+
+    <div class="cards">
+      <div class="card full" data-day="Sunday" data-type="Lecture"><img src="https://images.unsplash.com/photo-1635372722656-389f87a941b7?w=600" onclick="openRoom('A01')"><div class="card-info"><span class="tag">📅 Sunday • 9 AM • Ground Floor</span><h3>A01 - Math 1 <span class="badge" style="background:#f00">FULL 🔴</span></h3><p>50 / 50 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:red;width:100%"></div></div><div class="lamp"><span class="dot off"></span><span>Light OFF 🔴 - FULL</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('A01')">Open Room</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card free" data-day="Sunday" data-type="Section"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600" onclick="openRoom('B01')"><div class="card-info"><span class="tag">📅 Sunday • 11 AM • Ground Floor</span><h3>B01 - Section Math 1 <span class="badge" style="background:green">FREE 🟢</span></h3><p>8 / 25 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:green;width:32%"></div></div><div class="lamp"><span class="dot on"></span><span>Light ON 🟢 - FREE</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('B01')">Open Section</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card free" data-day="Sunday" data-type="Lab"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600" onclick="openRoom('C01')"><div class="card-info"><span class="tag">📅 Sunday • 1 PM • Ground Floor</span><h3>C01 - Lab Intro to Programming <span class="badge" style="background:green">FREE 🟢</span></h3><p>10 / 20 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:green;width:50%"></div></div><div class="lamp"><span class="dot on"></span><span>Light ON 🟢 - FREE</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('C01')">Open Lab</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card full" data-day="Monday" data-type="Lecture" style="display:none"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" onclick="openRoom('A11')"><div class="card-info"><span class="tag">📅 Monday • 9 AM • 1st Floor</span><h3>A11 - English <span class="badge" style="background:#f00">FULL 🔴</span></h3><p>40 / 40 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:red;width:100%"></div></div><div class="lamp"><span class="dot off"></span><span>Light OFF 🔴 - FULL</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('A11')">Open Room</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card free" data-day="Monday" data-type="Section" style="display:none"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600" onclick="openRoom('B11')"><div class="card-info"><span class="tag">📅 Monday • 11 AM • 1st Floor</span><h3>B11 - Section English <span class="badge" style="background:green">FREE 🟢</span></h3><p>12 / 25 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:green;width:48%"></div></div><div class="lamp"><span class="dot on"></span><span>Light ON 🟢 - FREE</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('B11')">Open Section</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card free" data-day="Monday" data-type="Lecture" style="display:none"><img src="https://images.unsplash.com/photo-1635372722656-389f87a941b7?w=600" onclick="openRoom('A12')"><div class="card-info"><span class="tag">📅 Monday • 1 PM • 1st Floor</span><h3>A12 - Math 0 <span class="badge" style="background:green">FREE 🟢</span></h3><p>15 / 40 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:green;width:37%"></div></div><div class="lamp"><span class="dot on"></span><span>Light ON 🟢 - FREE</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('A12')">Open Room</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card full" data-day="Tuesday" data-type="Lecture" style="display:none"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" onclick="openRoom('A21')"><div class="card-info"><span class="tag">📅 Tuesday • 9 AM • 2nd Floor</span><h3>A21 - Physics <span class="badge" style="background:#f00">FULL 🔴</span></h3><p>45 / 45 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:red;width:100%"></div></div><div class="lamp"><span class="dot off"></span><span>Light OFF 🔴 - FULL</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('A21')">Open Room</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card free" data-day="Tuesday" data-type="Lab" style="display:none"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" onclick="openRoom('C21')"><div class="card-info"><span class="tag">📅 Tuesday • 11 AM • 2nd Floor</span><h3>C21 - Lab Electronics <span class="badge" style="background:green">FREE 🟢</span></h3><p>9 / 20 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:green;width:45%"></div></div><div class="lamp"><span class="dot on"></span><span>Light ON 🟢 - FREE</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('C21')">Open Lab</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card full" data-day="Tuesday" data-type="Lecture" style="display:none"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" onclick="openRoom('A22')"><div class="card-info"><span class="tag">📅 Tuesday • 1 PM • 2nd Floor</span><h3>A22 - Electronics <span class="badge" style="background:#f00">FULL 🔴</span></h3><p>35 / 35 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:red;width:100%"></div></div><div class="lamp"><span class="dot off"></span><span>Light OFF 🔴 - FULL</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('A22')">Open Room</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card full" data-day="Wednesday" data-type="Lecture" style="display:none"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600" onclick="openRoom('A31')"><div class="card-info"><span class="tag">📅 Wednesday • 9 AM • 3rd Floor</span><h3>A31 - Introduction to Computer <span class="badge" style="background:#f00">FULL 🔴</span></h3><p>38 / 38 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:red;width:100%"></div></div><div class="lamp"><span class="dot off"></span><span>Light OFF 🔴 - FULL</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('A31')">Open Room</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card free" data-day="Wednesday" data-type="Lecture" style="display:none"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600" onclick="openRoom('B31')"><div class="card-info"><span class="tag">📅 Wednesday • 11 AM • 3rd Floor</span><h3>B31 - Human Rights <span class="badge" style="background:green">FREE 🟢</span></h3><p>11 / 25 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:green;width:44%"></div></div><div class="lamp"><span class="dot on"></span><span>Light ON 🟢 - FREE</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('B31')">Open Room</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card full" data-day="Thursday" data-type="Lecture" style="display:none"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600" onclick="openRoom('A32')"><div class="card-info"><span class="tag">📅 Thursday • 9 AM • 3rd Floor</span><h3>A32 - Introduction to Programming <span class="badge" style="background:#f00">FULL 🔴</span></h3><p>42 / 42 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:red;width:100%"></div></div><div class="lamp"><span class="dot off"></span><span>Light OFF 🔴 - FULL</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('A32')">Open Room</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card free" data-day="Thursday" data-type="Section" style="display:none"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600" onclick="openRoom('B32')"><div class="card-info"><span class="tag">📅 Thursday • 11 AM • 3rd Floor</span><h3>B32 - Entrepreneurship <span class="badge" style="background:green">FREE 🟢</span></h3><p>14 / 30 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:green;width:46%"></div></div><div class="lamp"><span class="dot on"></span><span>Light ON 🟢 - FREE</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('B32')">Open Section</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card free" data-day="Thursday" data-type="Lab" style="display:none"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600" onclick="openRoom('C32')"><div class="card-info"><span class="tag">📅 Thursday • 1 PM • 3rd Floor</span><h3>C32 - Lab Intro to Programming <span class="badge" style="background:green">FREE 🟢</span></h3><p>6 / 20 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:green;width:30%"></div></div><div class="lamp"><span class="dot on"></span><span>Light ON 🟢 - FREE</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('C32')">Open Lab</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+      <div class="card free" data-day="All" data-type="Library"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=600" onclick="openRoom('LIB')"><div class="card-info"><span class="tag">📚 All Days • 3rd Floor • 8 AM - 8 PM</span><h3>Computers Library - LIB <span class="badge" style="background:green">FREE 🟢</span></h3><p>20 / 100 • Light ON 💡</p><div class="bar"><div class="barFill" style="background:green;width:20%"></div></div><div class="lamp"><span class="dot on"></span><span>Light ON 🟢 - FREE</span></div><div class="cardBtns"><button class="btn btnOpen" onclick="openRoom('LIB')">Open Library</button><button class="btn btnFav" onclick="addFav(this)">❤️</button></div></div></div>
+    </div>
+
+    <div class="footer">
+      <h3>UniPulse - Smart Classroom System</h3>
+      <p style="color:#aaa;margin-top:6px">Made By:</p>
+      <p style="margin-top:8px">👩‍💻 Eng. Sahar &nbsp; | &nbsp; 👩‍💻 Eng. Kanzy &nbsp; | &nbsp; 👨‍💻 Eng. Mohamed Abubakr &nbsp; | &nbsp; 👨‍💻 Eng. Mohamed</p>
+      <p style="color:#aaa;margin-top:8px">Faculty of Computers & Information - Year 1 - 2026</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="modalBox"><img id="mImg" src=""><div class="modalBody"><h2 id="mTitle"></h2><p id="mDesc"></p><p id="mCount"></p><div class="bar"><div class="barFill" id="mBar" style="width:50%;background:green"></div></div><div class="lamp"><span class="dot on" id="mDot"></span><span id="mLamp">Light ON</span></div><p id="mEnergy" style="color:#00ff88">⚡ Light ON - People Inside</p><button class="reserveBtn" id="reserveBtn" onclick="reserve()">Book Your Seat ✅</button><button class="closeBtn" onclick="closeModal()">Close ✕</button></div></div></div>
+
+<script>
+const rooms={
+'A01':{title:'A01 - Math 1 - Sunday',desc:'Ground Floor - Lecture - 9 AM',count:'50 / 50 - FULL',bar:'100%',color:'red',img:'https://images.unsplash.com/photo-1635372722656-389f87a941b7?w=600',full:true,lamp:'Light OFF 🔴 - FULL',energy:'⚡ Light ON - Room is FULL'},
+'B01':{title:'B01 - Section Math 1 - Sunday',desc:'Ground Floor - 11 AM',count:'8 / 25 - FREE',bar:'32%',color:'green',img:'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600',full:false,lamp:'Light ON 🟢 - FREE',energy:'⚡ Light ON - People Inside'},
+'C01':{title:'C01 - Lab Intro to Programming - Sunday',desc:'Ground Floor - 1 PM',count:'10 / 20 - FREE',bar:'50%',color:'green',img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600',full:false,lamp:'Light ON 🟢 - FREE',energy:'⚡ Light ON - People Inside'},
+'A11':{title:'A11 - English - Monday',desc:'1st Floor - 9 AM',count:'40 / 40 - FULL',bar:'100%',color:'red',img:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600',full:true,lamp:'Light OFF 🔴 - FULL',energy:'⚡ Light ON - Room is FULL'},
+'B11':{title:'B11 - Section English - Monday',desc:'1st Floor - 11 AM',count:'12 / 25 - FREE',bar:'48%',color:'green',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600',full:false,lamp:'Light ON 🟢 - FREE',energy:'⚡ Light ON - People Inside'},
+'A12':{title:'A12 - Math 0 - Monday',desc:'1st Floor - 1 PM',count:'15 / 40 - FREE',bar:'37%',color:'green',img:'https://images.unsplash.com/photo-1635372722656-389f87a941b7?w=600',full:false,lamp:'Light ON 🟢 - FREE',energy:'⚡ Light ON - People Inside'},
+'A21':{title:'A21 - Physics - Tuesday',desc:'2nd Floor - 9 AM',count:'45 / 45 - FULL',bar:'100%',color:'red',img:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600',full:true,lamp:'Light OFF 🔴 - FULL',energy:'⚡ Light ON - Room is FULL'},
+'C21':{title:'C21 - Lab Electronics - Tuesday',desc:'2nd Floor - 11 AM',count:'9 / 20 - FREE',bar:'45%',color:'green',img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600',full:false,lamp:'Light ON 🟢 - FREE',energy:'⚡ Light ON - People Inside'},
+'A22':{title:'A22 - Electronics - Tuesday',desc:'2nd Floor - 1 PM',count:'35 / 35 - FULL',bar:'100%',color:'red',img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600',full:true,lamp:'Light OFF 🔴 - FULL',energy:'⚡ Light ON - Room is FULL'},
+'A31':{title:'A31 - Introduction to Computer - Wednesday',desc:'3rd Floor - 9 AM',count:'38 / 38 - FULL',bar:'100%',color:'red',img:'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600',full:true,lamp:'Light OFF 🔴 - FULL',energy:'⚡ Light ON - Room is FULL'},
+'B31':{title:'B31 - Human Rights - Wednesday',desc:'3rd Floor - 11 AM',count:'11 / 25 - FREE',bar:'44%',color:'green',img:'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600',full:false,lamp:'Light ON 🟢 - FREE',energy:'⚡ Light ON - People Inside'},
+'A32':{title:'A32 - Introduction to Programming - Thursday',desc:'3rd Floor - 9 AM',count:'42 / 42 - FULL',bar:'100%',color:'red',img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600',full:true,lamp:'Light OFF 🔴 - FULL',energy:'⚡ Light ON - Room is FULL'},
+'B32':{title:'B32 - Entrepreneurship - Thursday',desc:'3rd Floor - 11 AM',count:'14 / 30 - FREE',bar:'46%',color:'green',img:'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600',full:false,lamp:'Light ON 🟢 - FREE',energy:'⚡ Light ON - People Inside'},
+'C32':{title:'C32 - Lab Intro to Programming - Thursday',desc:'3rd Floor - 1 PM',count:'6 / 20 - FREE',bar:'30%',color:'green',img:'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600',full:false,lamp:'Light ON 🟢 - FREE',energy:'⚡ Light ON - People Inside'},
+'LIB':{title:'Computers Library - LIB',desc:'3rd Floor - 8 AM to 8 PM',count:'20 / 100 - FREE',bar:'20%',color:'green',img:'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=600',full:false,lamp:'Light ON 🟢 - FREE',energy:'⚡ Light ON - People Inside'}
+};
+let currentRoom='';
+function openRoom(n){currentRoom=n;let r=rooms[n];document.getElementById('mImg').src=r.img;document.getElementById('mTitle').innerText=r.title;document.getElementById('mDesc').innerText=r.desc;document.getElementById('mCount').innerText=r.count;document.getElementById('mBar').style.width=r.bar;document.getElementById('mBar').style.background=r.color;document.getElementById('mLamp').innerText=r.lamp;document.getElementById('mEnergy').innerText=r.energy;let d=document.getElementById('mDot');d.className='dot '+(r.full?'off':'on');document.getElementById('reserveBtn').innerText=r.full?'Room is FULL - Join Waitlist':'Book Your Seat Now ✅';document.getElementById('modal').style.display='flex';}
+function closeModal(){document.getElementById('modal').style.display='none';}
+function reserve(){let r=rooms[currentRoom];if(r.full){alert('Room is FULL! You are in waitlist');}else{alert('Booked in '+r.title+' Successfully! 🎉\nSeat No: '+(Math.floor(Math.random()*20)+1));}closeModal();}
+function addFav(b){if(b.innerText==='❤️'){b.innerText='💖 Added';b.style.background='#f00';alert('Added to Favorites!');}else{b.innerText='❤️';b.style.background='#333';}}
+function showAll(){document.querySelectorAll('.card').forEach(c=>c.style.display='block');document.getElementById('pageTitle').innerText='Week Schedule - Year 1 Computers';}
+function filterDay(day,btn){if(btn){document.querySelectorAll('.days button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}document.querySelectorAll('.card').forEach(c=>{if(c.dataset.type==='Library'){c.style.display='block';return;}c.style.display=(c.dataset.day===day)?'block':'none';});document.getElementById('pageTitle').innerText=day+' Schedule - Year 1';}
+function filterType(type){if(type==='Team'){alert('Our Team:\nEng. Sahar\nEng. Kanzy\nEng. Mohamed Abubakr\nEng. Mohamed');return;}document.querySelectorAll('.card').forEach(c=>{c.style.display=(c.dataset.type===type)?'block':'none';});document.getElementById('pageTitle').innerText=type;}
+function doSearch(){let q=document.getElementById('searchInput').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';});}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+</script>
+</body>
+</html>
