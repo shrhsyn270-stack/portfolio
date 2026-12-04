@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahar Hassanein | Computer Science Student</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#070814;color:white;line-height:1.6}
+nav{display:flex;justify-content:space-between;padding:20px 40px;position:fixed;width:100%;background:rgba(7,8,20,.9);backdrop-filter:blur(10px);z-index:10}
+nav b{font-size:20px} nav b span{color:#8b5cf6}
+nav a{color:#ccc;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{padding:150px 40px 80px;max-width:1000px;margin:auto;text-align:center}
+.hero h1{font-size:52px;line-height:1.1}
+.hero h1 span{background:linear-gradient(90deg,#3b82f6,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#aaa;margin:20px auto;max-width:650px}
+.btn{display:inline-block;padding:12px 25px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:white;border-radius:30px;text-decoration:none;font-weight:bold;margin:10px 5px}
+.btn2{background:transparent;border:1px solid #333}
+section{max-width:1000px;margin:auto;padding:60px 40px}
+h2{font-size:32px;margin-bottom:10px}.subtitle{color:#888;margin-bottom:30px}
+.skills{display:flex;gap:12px;flex-wrap:wrap}
+.skill{background:#12132a;border:1px solid #2a2a4a;padding:10px 18px;border-radius:20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#101126;border:1px solid #26264a;padding:25px;border-radius:20px}
+.card h3{font-size:22px;margin-bottom:10px}.card p{color:#aaa;font-size:14px;margin-bottom:15px}
+.tag{display:inline-block;background:#1e1e3a;padding:5px 10px;border-radius:10px;font-size:12px;margin:2px}
+a{color:#a78bfa}
+footer{text-align:center;padding:40px;color:#777;border-top:1px solid #222}
+@media(max-width:700px){.hero h1{font-size:36px}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><b>SAHAR<span>.</span></b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+
+<div class="hero">
+<p>👋 Hi, I'm Sahar Hassanein</p>
+<h1>Building smart ideas<br><span>with code.</span></h1>
+<p>I'm a Computer Science student at Innovation University who loves programming and turning ideas into real projects. My dream is to work abroad as a programmer and become a teaching assistant at the American University.</p>
+<a class="btn" href="#projects">View My Work ↓</a>
+<a class="btn btn2" href="https://github.com/shrhsyn270-stack" target="_blank">GitHub ↗</a>
+<a class="btn btn2" href="https://www.linkedin.com/in/sahar-houssien-8b64ba443" target="_blank">LinkedIn ↗</a>
+</div>
+
+<section id="about"><h2>About Me</h2><p class="subtitle">Computer Science - Level 1 - Innovation University</p><p style="color:#bbb">I started my journey in programming with HTML, CSS and C++, and I'm now learning JavaScript. I love design, video editing, and building projects that make life easier and smarter.</p></section>
+
+<section id="skills"><h2>Skills</h2><p class="subtitle">What I can do</p><div class="skills"><div class="skill">HTML</div><div class="skill">CSS</div><div class="skill">JavaScript</div><div class="skill">C++</div><div class="skill">Canva</div><div class="skill">Design</div><div class="skill">Video Editing</div></div></section>
+
+<section id="projects"><h2>Selected Work</h2><p class="subtitle">Built with purpose.</p><div class="cards">
+<div class="card"><p>📌 FEATURED PROJECT</p><h3>Smart Classroom System</h3><p>A smart website for 8 subjects. Each lecture hall shows a live status:</p><p>🟢 Green = Hall is empty<br>🔴 Red = Hall is full</p><p>When everyone leaves, lights & AC turn off automatically to save electricity.</p><div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div>
+<div class="card"><p>📌 FEATURED PROJECT</p><h3>Smart Garage - C++ Project</h3><p>Designed with Flowchart, built with C++. A smart garage door that opens automatically when a car approaches and calculates the speed of the car.</p><div><span class="tag">C++</span><span class="tag">Flowchart</span><span class="tag">Physics</span></div></div>
+</div></section>
+
+<section id="contact"><h2>Let's build something great.</h2><p class="subtitle">Feel free to reach out</p><p>Email: <a href="mailto:shrhsyn270@gmail.com">shrhsyn270@gmail.com</a><br>GitHub: <a href="https://github.com/shrhsyn270-stack">github.com/shrhsyn270-stack</a><br>LinkedIn: <a href="https://www.linkedin.com/in/sahar-houssien-8b64ba443">linkedin.com/in/sahar-houssien-8b64ba443</a></p></section>
+<footer>Made with 💜 by Sahar Hassanein - 2026</footer>
+</body>
+</html>
